@@ -1,0 +1,19 @@
+{
+ "voice": "af_heart",
+ "speed": 1.06,
+ "lines": {
+  "01": "Is this steamer recalled? I asked an AI agent.",
+  "02": "It read the label, searched the official recall list, and said: not listed.",
+  "03": "That was wrong. This model has eighty reports of spraying hot water.",
+  "04": "So I opened the trace in Sentry. Every step said OK. No errors at all.",
+  "05": "But look at the size of this answer. Two bytes. An empty list, marked OK.",
+  "06": "Across seventy-eight test runs, one hundred ninety-nine searches came back empty. Not one was marked as an error.",
+  "07": "The official search only finds exact text. One extra word, and it finds nothing.",
+  "08": "So I gave the agent a better search, over the same records. Same photo. One search. Recalled.",
+  "09": "The traces kept finding bugs. This one was mine. My date checker said a code was inside the range. It was not.",
+  "10": "Then the fair test. Thirty-one products it had never seen. Right answers went from forty to forty-eight, out of sixty-two. Recalled products it let through went from six to three.",
+  "11": "Better, not perfect. So when it can't tell, it asks for another photo.",
+  "12": "And Sentry now counts every empty search.",
+  "13": "So, is this thing recalled? Show it the label. And if your agent is all green, check what it found."
+ }
+}

@@ -6,6 +6,8 @@ Show an AI agent a photo of a product label. It reads the brand, model and date 
 
 **[Try it](https://kyisaiah47.dev/hackathons/is-this-recalled/)** (no account needed)
 
+**[Read the story](https://dev.to/kyisaiah47/my-agent-said-a-recalled-steamer-wasnt-recalled-199-of-its-searches-said-ok-and-found-nothing-52kg)** · **[Watch the film](https://youtu.be/470gyvSy_wo)** (1:23)
+
 "Not listed" never means "safe". It means the agent found no recall for what it could read.
 
 ## What the traces changed
