@@ -1,0 +1,21 @@
+{
+  "name": "is-this-recalled",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "An AI agent that reads a product photo and checks it against US recall records, traced with Sentry.",
+  "scripts": {
+    "dev": "wrangler dev --port 8799",
+    "deploy": "wrangler deploy",
+    "test": "node eval/run.mjs",
+    "index": "python3 -I scripts/build_index.py ../data public/data/recalls.json.gz"
+  },
+  "dependencies": {
+    "@sentry/cloudflare": "^11.29.0",
+    "@sentry/node": "^11.29.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

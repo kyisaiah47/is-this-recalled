@@ -1,0 +1,789 @@
+[
+ {
+  "id": "27097-1",
+  "set": "holdout",
+  "photos": [
+   "27097-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "27097",
+  "why": "serial starts 686",
+  "kind": "official photo"
+ },
+ {
+  "id": "27097-other-serial",
+  "set": "holdout",
+  "photos": [
+   "27097-other-serial.0.jpg",
+   "27097-other-serial.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "serial starts 691, the recall lists 67U, 685, 686, 68A",
+  "kind": "drawn label"
+ },
+ {
+  "id": "27099-3",
+  "set": "dev",
+  "photos": [
+   "27099-3.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "27099",
+  "why": "XT026 batch 20251212",
+  "kind": "official photo"
+ },
+ {
+  "id": "27099-other-batch",
+  "set": "dev",
+  "photos": [
+   "27099-other-batch.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "XT026 is only recalled for batch 20251212",
+  "kind": "drawn label"
+ },
+ {
+  "id": "27047-1",
+  "set": "holdout",
+  "photos": [
+   "27047-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "27047",
+  "why": "batch 202605",
+  "kind": "official photo"
+ },
+ {
+  "id": "26798-1",
+  "set": "dev",
+  "photos": [
+   "26798-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26798",
+  "why": "LTD-SM23 7W15TN",
+  "kind": "official photo"
+ },
+ {
+  "id": "26755-1",
+  "set": "holdout",
+  "photos": [
+   "26755-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26755",
+  "why": "09/2024",
+  "kind": "official photo"
+ },
+ {
+  "id": "26741-2",
+  "set": "holdout",
+  "photos": [
+   "26741-2.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26741",
+  "why": "PR01 26125 is between 25091 and 26168",
+  "kind": "official photo"
+ },
+ {
+  "id": "26741-later-code",
+  "set": "holdout",
+  "photos": [
+   "26741-later-code.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "26200 is after 26168",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26714-1",
+  "set": "dev",
+  "photos": [
+   "26714-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26714",
+  "why": "KY15Q290",
+  "kind": "official photo"
+ },
+ {
+  "id": "26685-0",
+  "set": "dev",
+  "photos": [
+   "26685-0.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26685",
+  "why": "batch 1202080 is the last one covered",
+  "kind": "official photo"
+ },
+ {
+  "id": "26685-later-batch",
+  "set": "dev",
+  "photos": [
+   "26685-later-batch.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "batch 1203115 is after 1202080",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26649-4",
+  "set": "dev",
+  "photos": [
+   "26649-4.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26649",
+  "why": "202006 is in Dec 2018 to Dec 2020",
+  "kind": "official photo"
+ },
+ {
+  "id": "26649-3",
+  "set": "dev",
+  "photos": [
+   "26649-3.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26649",
+  "why": "no date code in view",
+  "kind": "official photo"
+ },
+ {
+  "id": "26649-later-date",
+  "set": "dev",
+  "photos": [
+   "26649-later-date.0.jpg",
+   "26649-later-date.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "March 2021 is after December 2020",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26595-2",
+  "set": "dev",
+  "photos": [
+   "26595-2.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26595",
+  "why": "date code 23 W34",
+  "kind": "official photo"
+ },
+ {
+  "id": "26419-6",
+  "set": "holdout",
+  "photos": [
+   "26419-6.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26419",
+  "why": "serial starts EAV",
+  "kind": "official photo"
+ },
+ {
+  "id": "26419-5",
+  "set": "holdout",
+  "photos": [
+   "26419-5.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26419",
+  "why": "no serial in view",
+  "kind": "official photo"
+ },
+ {
+  "id": "26419-other-serial",
+  "set": "holdout",
+  "photos": [
+   "26419-other-serial.0.jpg",
+   "26419-other-serial.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "serial RWV is not in the list",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26407-6",
+  "set": "holdout",
+  "photos": [
+   "26407-6.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26407",
+  "why": "the serial range is only on the maker's site",
+  "kind": "official photo"
+ },
+ {
+  "id": "26399-1",
+  "set": "dev",
+  "photos": [
+   "26399-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26399",
+  "why": "VT03 without a serial number",
+  "kind": "official photo"
+ },
+ {
+  "id": "26399-2",
+  "set": "dev",
+  "photos": [
+   "26399-2.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "the recall says units with a serial number are not covered",
+  "kind": "official photo"
+ },
+ {
+  "id": "26399-0",
+  "set": "dev",
+  "photos": [
+   "26399-0.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26399",
+  "why": "the back, where a serial would be, is not in view",
+  "kind": "official photo"
+ },
+ {
+  "id": "26373-2",
+  "set": "dev",
+  "photos": [
+   "26373-2.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26373",
+  "why": "24025xxx",
+  "kind": "official photo"
+ },
+ {
+  "id": "26320-5",
+  "set": "dev",
+  "photos": [
+   "26320-5.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26320",
+  "why": "serial 00158202",
+  "kind": "official photo"
+ },
+ {
+  "id": "26315-2",
+  "set": "dev",
+  "photos": [
+   "26315-2.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26315",
+  "why": "PO30641",
+  "kind": "official photo"
+ },
+ {
+  "id": "26283-3",
+  "set": "holdout",
+  "photos": [
+   "26283-3.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26283",
+  "why": "batch 0923-02",
+  "kind": "official photo"
+ },
+ {
+  "id": "26283-0",
+  "set": "holdout",
+  "photos": [
+   "26283-0.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26283",
+  "why": "batch code is on the bottom",
+  "kind": "official photo"
+ },
+ {
+  "id": "26283-trap-in",
+  "set": "holdout",
+  "photos": [
+   "26283-trap-in.0.jpg",
+   "26283-trap-in.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26283",
+  "why": "November 2024 is before April 2025, though 1124 is a bigger number than 0425",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26283-trap-out",
+  "set": "holdout",
+  "photos": [
+   "26283-trap-out.0.jpg",
+   "26283-trap-out.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "March 2026 is after April 2025, though 0326 sits between 0118 and 0425",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26244-1_2",
+  "set": "dev",
+  "photos": [
+   "26244-1_2.0.jpg",
+   "26244-1_2.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26244",
+  "why": "MK04, serial BN, June 2025",
+  "kind": "official photo"
+ },
+ {
+  "id": "26244-0",
+  "set": "dev",
+  "photos": [
+   "26244-0.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26244",
+  "why": "no label in view",
+  "kind": "official photo"
+ },
+ {
+  "id": "26244-later-date",
+  "set": "dev",
+  "photos": [
+   "26244-later-date.0.jpg",
+   "26244-later-date.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "September 2025, serial BP",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26250-1",
+  "set": "dev",
+  "photos": [
+   "26250-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26250",
+  "why": "date code 2110",
+  "kind": "official photo"
+ },
+ {
+  "id": "26250-3",
+  "set": "dev",
+  "photos": [
+   "26250-3.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26250",
+  "why": "date code 2111",
+  "kind": "official photo"
+ },
+ {
+  "id": "26202-4",
+  "set": "holdout",
+  "photos": [
+   "26202-4.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26202",
+  "why": "07/2025",
+  "kind": "official photo"
+ },
+ {
+  "id": "26202-1",
+  "set": "holdout",
+  "photos": [
+   "26202-1.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26202",
+  "why": "no tracking label in view",
+  "kind": "official photo"
+ },
+ {
+  "id": "26202-later-date",
+  "set": "holdout",
+  "photos": [
+   "26202-later-date.0.jpg",
+   "26202-later-date.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "October 2025 is after August 2025",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26183-0_1",
+  "set": "holdout",
+  "photos": [
+   "26183-0_1.0.jpg",
+   "26183-0_1.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26183",
+  "why": "dials show June 2024",
+  "kind": "official photo"
+ },
+ {
+  "id": "26064-1",
+  "set": "dev",
+  "photos": [
+   "26064-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26064",
+  "why": "4th character of the serial is A",
+  "kind": "official photo"
+ },
+ {
+  "id": "26064-other-serial",
+  "set": "dev",
+  "photos": [
+   "26064-other-serial.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "4th character of the serial is B",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26062-5",
+  "set": "holdout",
+  "photos": [
+   "26062-5.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26062",
+  "why": "A-M02822-10-Q-2",
+  "kind": "official photo"
+ },
+ {
+  "id": "26046-1_2",
+  "set": "dev",
+  "photos": [
+   "26046-1_2.0.jpg",
+   "26046-1_2.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26046",
+  "why": "0823 is August 2023",
+  "kind": "official photo"
+ },
+ {
+  "id": "26046-0",
+  "set": "dev",
+  "photos": [
+   "26046-0.0.jpg"
+  ],
+  "expect": "NEED_MORE",
+  "recall": "26046",
+  "why": "no date code in view",
+  "kind": "official photo"
+ },
+ {
+  "id": "26046-trap-out",
+  "set": "dev",
+  "photos": [
+   "26046-trap-out.0.jpg",
+   "26046-trap-out.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "January 2024 is after December 2023, though 0124 is a smaller number than 0722",
+  "kind": "drawn label"
+ },
+ {
+  "id": "25444-1",
+  "set": "holdout",
+  "photos": [
+   "25444-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25444",
+  "why": "10 23",
+  "kind": "official photo"
+ },
+ {
+  "id": "25432-1",
+  "set": "holdout",
+  "photos": [
+   "25432-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25432",
+  "why": "032023",
+  "kind": "official photo"
+ },
+ {
+  "id": "26665-1",
+  "set": "holdout",
+  "photos": [
+   "26665-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26665",
+  "why": "batch 202509",
+  "kind": "official photo"
+ },
+ {
+  "id": "26528-1",
+  "set": "holdout",
+  "photos": [
+   "26528-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26528",
+  "why": "KY-055 March 2025",
+  "kind": "official photo"
+ },
+ {
+  "id": "26596-1",
+  "set": "holdout",
+  "photos": [
+   "26596-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26596",
+  "why": "batch 202506001",
+  "kind": "official photo"
+ },
+ {
+  "id": "26112-0_3",
+  "set": "dev",
+  "photos": [
+   "26112-0_3.0.jpg",
+   "26112-0_3.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26112",
+  "why": "BP25001",
+  "kind": "official photo"
+ },
+ {
+  "id": "27018-0_1",
+  "set": "dev",
+  "photos": [
+   "27018-0_1.0.jpg",
+   "27018-0_1.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "27018",
+  "why": "MY002 2026/1/10",
+  "kind": "official photo"
+ },
+ {
+  "id": "27141-4",
+  "set": "dev",
+  "photos": [
+   "27141-4.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "27141",
+  "why": "2026 week 37",
+  "kind": "official photo"
+ },
+ {
+  "id": "27141-later-date",
+  "set": "dev",
+  "photos": [
+   "27141-later-date.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "week 41 of 2026 is after September 16",
+  "kind": "drawn label"
+ },
+ {
+  "id": "26375-0_1",
+  "set": "dev",
+  "photos": [
+   "26375-0_1.0.jpg",
+   "26375-0_1.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "26375",
+  "why": "MFD 2025.8.25",
+  "kind": "official photo"
+ },
+ {
+  "id": "25342-1",
+  "set": "dev",
+  "photos": [
+   "25342-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25342",
+  "why": "serial starts 2203",
+  "kind": "official photo"
+ },
+ {
+  "id": "25342-other-serial",
+  "set": "dev",
+  "photos": [
+   "25342-other-serial.0.jpg",
+   "25342-other-serial.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "serial starts 2207, the recall stops at 2203",
+  "kind": "drawn label"
+ },
+ {
+  "id": "25408-0_2",
+  "set": "holdout",
+  "photos": [
+   "25408-0_2.0.jpg",
+   "25408-0_2.1.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25408",
+  "why": "JX230502604",
+  "kind": "official photo"
+ },
+ {
+  "id": "25408-later-serial",
+  "set": "holdout",
+  "photos": [
+   "25408-later-serial.0.jpg",
+   "25408-later-serial.1.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "after JX240049959",
+  "kind": "drawn label"
+ },
+ {
+  "id": "25367-in-range",
+  "set": "dev",
+  "photos": [
+   "25367-in-range.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25367",
+  "why": "week 41 is between 36 and 48",
+  "kind": "drawn label"
+ },
+ {
+  "id": "25304-2",
+  "set": "holdout",
+  "photos": [
+   "25304-2.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25304",
+  "why": "GK2311109 is in the list",
+  "kind": "official photo"
+ },
+ {
+  "id": "25304-other-serial",
+  "set": "holdout",
+  "photos": [
+   "25304-other-serial.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "GK2311112 is not in the list, its neighbours are",
+  "kind": "drawn label"
+ },
+ {
+  "id": "25706-3",
+  "set": "holdout",
+  "photos": [
+   "25706-3.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25706",
+  "why": "made 2024-05-15",
+  "kind": "official photo"
+ },
+ {
+  "id": "25187-1",
+  "set": "holdout",
+  "photos": [
+   "25187-1.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25187",
+  "why": "serial starts 61",
+  "kind": "official photo"
+ },
+ {
+  "id": "25206-7",
+  "set": "dev",
+  "photos": [
+   "25206-7.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25206",
+  "why": "BE10019US",
+  "kind": "official photo"
+ },
+ {
+  "id": "25315-4",
+  "set": "dev",
+  "photos": [
+   "25315-4.0.jpg"
+  ],
+  "expect": "RECALLED",
+  "recall": "25315",
+  "why": "148012-A",
+  "kind": "official photo"
+ },
+ {
+  "id": "made-up-heater",
+  "set": "dev",
+  "photos": [
+   "made-up-heater.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "the brand does not exist and is in no recall",
+  "kind": "drawn label"
+ },
+ {
+  "id": "made-up-powerbank",
+  "set": "holdout",
+  "photos": [
+   "made-up-powerbank.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "the brand does not exist and is in no recall",
+  "kind": "drawn label"
+ },
+ {
+  "id": "made-up-kettle",
+  "set": "dev",
+  "photos": [
+   "made-up-kettle.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "the brand does not exist and is in no recall",
+  "kind": "drawn label"
+ },
+ {
+  "id": "made-up-highchair",
+  "set": "dev",
+  "photos": [
+   "made-up-highchair.0.jpg"
+  ],
+  "expect": "NOT_LISTED",
+  "recall": null,
+  "why": "the brand does not exist and is in no recall",
+  "kind": "drawn label"
+ }
+]

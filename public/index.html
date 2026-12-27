@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this thing recalled?</title>
+<meta name="description" content="Show an AI agent a product label. It checks the official US recall records and prints every step it took on a till receipt.">
+<meta property="og:title" content="Is this thing recalled?">
+<meta property="og:description" content="Show an AI agent a product label. It checks the official US recall records and prints every step on a till receipt.">
+<meta property="og:image" content="https://kyisaiah47.dev/hackathons/is-this-recalled/a/cover.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFD23F">
+<link rel="icon" href="a/icon.svg" type="image/svg+xml">
+<link rel="preload" href="f/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ask">Skip to the check</a>
+<main>
+  <section class="till" aria-label="Checkout">
+    <header>
+      <h1>Is this thing recalled?</h1>
+      <p class="lead">Show the agent a label. It checks <b id="count">8,432</b> official US recalls and prints every step.</p>
+    </header>
+
+    <div class="plate" id="plate">
+      <div class="glass"><div id="photos" class="photos"></div><i class="beam" aria-hidden="true"></i></div>
+    </div>
+
+    <div class="ask" id="ask" aria-live="polite"></div>
+
+    <aside class="print" aria-label="The agent’s receipt">
+      <div class="printer"><div class="face" id="vers"></div></div>
+      <div class="slot"><ol class="receipt" id="receipt"></ol></div>
+    </aside>
+
+    <div class="belt">
+      <div class="rail" id="rail" role="group" aria-label="Pick a product to check"></div>
+    </div>
+  </section>
+
+  <section class="lesson">
+    <h2>The search said “OK” 199 times. It had found nothing.</h2>
+    <p class="big">The first version called the official recall search. In 78 test runs, 199 of its 310 searches came back empty, and not one was marked as an error. In three runs the agent told me a recalled product was not on the list.</p>
+    <p>Sentry’s traces showed where. Seven versions later, here is what each trace changed.</p>
+    <ol class="stubs" id="stubs"></ol>
+    <p class="fair"><b>The fair test.</b> 31 products the agent had never seen, two runs each. Version 1 got 40 of 62 right. Version 6 got 48. I wrote version 7 after reading those traces, so its own rerun (49 of 62) is not a fair score.</p>
+  </section>
+</main>
+<footer>
+  <div>
+    <h2>Before you trust it</h2>
+    <p>“Not listed” does not mean safe. It means the agent found no recall for what it could read. It can be wrong, so check the notice at <a href="https://www.cpsc.gov/Recalls">cpsc.gov/Recalls</a>. This is a contest project, not a government service.</p>
+  </div>
+  <div>
+    <h2>Your photo</h2>
+    <p>It goes to Anthropic’s Claude to be read. This site does not keep it, and it never goes to Sentry. The words the agent reads from the label, and its steps, are recorded in Sentry. Photograph the label, not people.</p>
+  </div>
+  <div>
+    <h2>Where the facts come from</h2>
+    <p>Recall records and product photos: US Consumer Product Safety Commission, <span id="fresh">2000 to December 2026</span>. It does not cover food, medicine, cars or child car seats.</p>
+    <p><a href="https://github.com/kyisaiah47/is-this-recalled">Code</a></p>
+  </div>
+</footer>
+<input type="file" id="file" accept="image/*" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
