@@ -42,12 +42,23 @@ async function replay(r, version, my) {
   let at = 0;
   for (const s of r.steps) {
     waiting(); await nap(Math.max(60, (s.at - at) / speed)); if (my !== run) return false;
-    at = s.at; li(lineFor(s)); beep(s.hits === 0 ? 220 : 880, .04);
+    at = s.at; if (li(lineFor(s))) play(s.hits === 0 ? 'empty' : 'ok');
   }
-  $('#receipt .wait')?.remove(); foot(r, r.verdict); beep(1320, .12); return true;
+  $('#receipt .wait')?.remove(); foot(r, r.verdict); play('done', .09); return true;
 }
-let ac; function beep(f, d) { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.value = .018; o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d); }
-const wake = () => { try { ac ||= new AudioContext(); } catch {} };
+// ---------- sound: files made with Codex Sound, one for each printed line and one when the receipt is done ----------
+const SND = { ok: [1, 2, 3], empty: [1, 2, 3], done: [1, 2] }, raw = {}, buf = {}, turn = {};
+let ac, last = -1;
+for (const [k, l] of Object.entries(SND)) raw[k] = l.map((n) => fetch(`s/${k}-${n}.wav`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+const wake = () => { try {
+  if (!ac) { ac = new AudioContext(); for (const k in raw) { buf[k] = []; raw[k].forEach(async (p, i) => { try { buf[k][i] = await ac.decodeAudioData(await p); } catch {} }); } }
+  if (ac.state === 'suspended') ac.resume().catch(() => {});
+} catch {} };
+function play(k, wait = 0) {
+  if (!ac || (k !== 'done' && ac.currentTime - last < .04)) return; // with reduced motion all lines print at once: one sound, not a pile
+  const n = turn[k] = ((turn[k] ?? -1) + 1) % SND[k].length, b = buf[k]?.[n]; if (!b) return;
+  const o = ac.createBufferSource(); o.buffer = b; o.connect(ac.destination); o.start(ac.currentTime + wait); last = ac.currentTime;
+}
 
 // ---------- the plate and the questions ----------
 function show(srcs) { $('#photos').className = 'photos' + (srcs.length > 1 ? ' two' : ''); $('#photos').innerHTML = srcs.map((s) => `<img src="${s}" alt="">`).join('');
@@ -143,9 +154,9 @@ async function live() {
       for (let i; (i = buf.indexOf('\n\n')) >= 0; buf = buf.slice(i + 2)) {
         if (my !== run) { rd.cancel(); return; }
         const [, type, data] = buf.slice(0, i).match(/^event: (\w+)\ndata: (.*)$/s) || []; if (!type) continue; const d = JSON.parse(data);
-        if (type === 'step') { li(lineFor(d)); waiting(); beep(d.hits === 0 ? 220 : 880, .04); }
+        if (type === 'step') { if (li(lineFor(d))) play(d.hits === 0 ? 'empty' : 'ok'); waiting(); }
         if (type === 'failed') { done = true; stop('The check stopped early.', d.message); }
-        if (type === 'done') { done = true; scan(false); $('#receipt .wait')?.remove(); foot(d, d.verdict); beep(1320, .12); result(d, d.record, `${d.left} live ${d.left === 1 ? 'check' : 'checks'} left for you today.`); }
+        if (type === 'done') { done = true; scan(false); $('#receipt .wait')?.remove(); foot(d, d.verdict); play('done', .09); result(d, d.record, `${d.left} live ${d.left === 1 ? 'check' : 'checks'} left for you today.`); }
       }
     }
   } catch {}

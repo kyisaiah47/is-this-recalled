@@ -58,6 +58,6 @@ Photos go to Anthropic to be read. They are not stored, and they never go to Sen
 
 ## Credits
 
-Recall records and product photos come from the [US Consumer Product Safety Commission](https://www.cpsc.gov/Recalls). Some test labels are drawn from the text of the notice, and `eval/cases.json` marks each one. The fonts are Archivo and Martian Mono (SIL Open Font License). The till pictures are AI-generated, and I built this with AI help. This is not a government service.
+Recall records and product photos come from the [US Consumer Product Safety Commission](https://www.cpsc.gov/Recalls). Some test labels are drawn from the text of the notice, and `eval/cases.json` marks each one. The fonts are Archivo and Martian Mono (SIL Open Font License). The till pictures are AI-generated, the sound effects were made with AI (Codex), and I built this with AI help. This is not a government service.
 
 Code: MIT.
