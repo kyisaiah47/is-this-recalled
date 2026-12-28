@@ -32,7 +32,7 @@ The date code matters. Many recalls cover only some batches, so the right model 
 
 ## Demo
 
-**[Try it here](https://kyisaiah47.dev/hackathons/is-this-recalled/)**. No account needed. Pick a sample or use your own photo, and every step prints on a till receipt. You can switch between version 1 and version 7 on the same label. Each visitor gets 12 checks, and the page stops at $2 a day.
+**[Try it here](https://kyisaiah47.dev/hackathons/is-this-recalled/)**. No account needed. Play eight rounds against the AI: look at the label, stamp your answer, then see its steps on the till receipt. You can also check your own photo, or print version 1's run on the same label. Each visitor gets 12 checks, and the page stops at $2 a day.
 
 {% embed https://youtu.be/470gyvSy_wo %}
 
@@ -220,7 +220,7 @@ When the agent asks for another photo, the second check joins the same conversat
 
 ## Good to know
 
-- 49 of the 70 test products use official photos. For the other 21 I drew a label from the text of the recall. The repo marks which is which.
+- 49 of the 70 test products use official photos. For the other 21 I made example labels: 17 use real product names from the notices with codes I chose to fall inside or outside the recall, and 4 use made-up brands. The repo marks which is which.
 - "Not listed" only means the agent found no recall for what it could read. Always check [cpsc.gov/Recalls](https://www.cpsc.gov/Recalls) before you rely on it. This is not a government service.
 - **AI made most of this.** AI agents wrote the code, made the pictures, the video and its voice, and wrote this post. The runs, traces and numbers are real, and every run behind the two score tables is in the repo.
 - Recall records and product photos come from the CPSC.

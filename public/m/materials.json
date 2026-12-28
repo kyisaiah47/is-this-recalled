@@ -1,0 +1,32 @@
+{
+ "fabric_pink": {
+  "normalMap": "tex/gathers.webp",
+  "repeat": [
+   2,
+   1
+  ]
+ },
+ "fabric_strawberry": {
+  "map": "tex/berries.webp",
+  "normalMap": "tex/gathers.webp",
+  "repeat": [
+   1,
+   1
+  ]
+ },
+ "fabric_quilt": {
+  "normalMap": "tex/quilting.webp",
+  "repeat": [
+   4,
+   2
+  ]
+ },
+ "purifier_intake": {
+  "map": "tex/intake.webp",
+  "normalMap": "tex/intake-n.webp",
+  "repeat": [
+   1,
+   1
+  ]
+ }
+}

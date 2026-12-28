@@ -1,0 +1,148 @@
+/* The game: a 3D checkout fills the screen, the words sit on it. */
+[hidden]{display:none!important}
+.sr,.srt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html.round{overflow:hidden;overscroll-behavior:none}
+.game{position:relative;height:100svh;min-height:340px;overflow:hidden;background:var(--butter);isolation:isolate;user-select:none;-webkit-user-select:none}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.game .big,.game .plainkey,.game .look{font-weight:850;border-radius:16px;touch-action:manipulation}
+.game .big{padding:17px 30px 16px;font-size:25px;line-height:1.1;color:#fff;background:var(--tomato2);box-shadow:0 6px 0 #8f1a0f,0 14px 18px -4px #7a5a0077;transition:transform .08s,box-shadow .08s}
+.game .plainkey{padding:15px 22px;font-size:20px;line-height:1.1;background:var(--paper);box-shadow:0 5px 0 #d9a900}
+.game .big:active,.game .plainkey:active,.stamps button:active{transform:translateY(5px);box-shadow:none}
+.game .big:disabled{opacity:.6}
+
+/* start */
+.cover{position:absolute;inset:0;padding:min(7vh,64px) max(4.6vw,20px);pointer-events:none;display:none;flex-direction:column;align-items:flex-start}
+[data-phase=cover] .cover{display:flex}
+.cover>*{pointer-events:auto}
+.cover h1{font-size:min(10.8vw,19vh);line-height:.98;letter-spacing:-.02em;font-stretch:72%;pointer-events:none}
+.cover h1 em{display:block;font-style:normal;color:var(--tomato2)}
+.cover p{font-size:min(24px,3.4vh + 6px);line-height:1.28;font-weight:600;max-width:17.5em;margin:2.6vh 0 3vh;text-wrap:balance}
+.cover .go{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+
+/* play */
+.play{position:absolute;inset:0;display:none;grid-template:"tally tally tally" auto "notice hold slip" minmax(0,1fr) "notice act cap" 52px "notice stamps cap" auto/320px minmax(0,1fr) 330px;gap:16px 34px;padding:20px 34px 26px;pointer-events:none}
+.game:not([data-phase=cover]) .play{display:grid}
+.play>*{pointer-events:auto}
+.tally{grid-area:tally;justify-self:center;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;min-width:min(640px,100%)}
+.who{display:flex;align-items:baseline;gap:10px;position:relative;font-stretch:78%}
+.who b{font-size:24px;font-weight:850}
+.who .pts{font-size:44px;line-height:1;font-weight:900;font-stretch:68%;font-variant-numeric:tabular-nums;min-width:1.2em}
+.who .run{font-size:17px;font-weight:750;color:var(--tomato2);white-space:nowrap}
+.who.you{justify-content:flex-end}.who.you b{order:-1}
+.who.up .pts{animation:up .5s cubic-bezier(.2,1.7,.4,1)}
+@keyframes up{40%{transform:scale(1.35)}}
+.bar2{position:absolute;left:0;top:calc(100% + 2px);width:150px;height:7px;border-radius:4px;background:#fff9;overflow:hidden}
+.bar2 i{display:block;height:100%;width:0;background:var(--slate);border-radius:4px}
+[data-phase=ready] .bar2,[data-phase=deal] .bar2,[data-phase=end] .bar2,[data-phase=told] .bar2{visibility:hidden}
+.sealed .bar2 i{background:var(--tomato2)}
+.pips{list-style:none;padding:0;display:flex;gap:7px}
+.pips li{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 2.500px var(--ink)}
+.pips .now{background:#fff}
+.pips .ok,.pips .first{background:var(--ink)}
+.pips .first{background:var(--tomato2);box-shadow:none}
+.pips .no{background:linear-gradient(45deg,#0000 43%,var(--ink) 43% 57%,#0000 57%)}
+.notice{grid-area:notice;align-self:start;background:var(--paper);padding:22px 22px 18px;border-radius:5px;transform:rotate(-1.2deg);box-shadow:0 1px 0 #0002,0 16px 22px -10px #7a5a00aa;font-size:18px;line-height:1.42;transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.4,1);user-select:text;-webkit-user-select:text}
+.notice:empty{opacity:0;transform:rotate(-5deg) translateX(-60px);pointer-events:none}
+.query{grid-area:notice;align-self:start;display:none;font-size:62px;line-height:.98;font-weight:900;font-stretch:72%;letter-spacing:-.01em;text-wrap:balance;animation:near .3s cubic-bezier(.2,.9,.3,1)}
+.query em{font-style:normal;color:var(--tomato2)}.query small{display:block;margin-top:14px;font-size:20px;line-height:1.25;font-weight:650;font-stretch:100%;letter-spacing:0}
+[data-phase=ready] .query,[data-phase=deal] .query{display:block}
+.notice.wait{opacity:0;visibility:hidden;transform:rotate(-5deg) translateX(-60px)}
+.notice h2{font-size:27px;line-height:1.02;font-weight:850;font-stretch:76%;margin-bottom:10px}
+.notice p{overflow-wrap:anywhere}
+.notice small{display:block;margin-top:12px;font-size:15px;font-weight:650}
+.hold{grid-area:hold;touch-action:none;cursor:grab;border-radius:20px}.hold.grab{cursor:grabbing}
+.hold:focus{outline:none}.hold:focus-visible{outline:3px dashed var(--slate)}
+[data-phase=ready] .hold{cursor:pointer}
+.slip{grid-area:slip;pointer-events:none}
+.cap{grid-area:cap;font-size:15.500px;line-height:1.3;font-weight:650;align-self:end;text-wrap:balance}
+.act{grid-area:act;align-self:center;justify-self:center;display:grid;justify-items:center;gap:10px;pointer-events:none;text-align:center}
+.act>*{pointer-events:auto}
+.look{padding:12px 22px 11px;font-size:20px;background:var(--ink);color:#fff}.look small{font-size:.8em;font-weight:600;margin-left:.5em}
+.stamps{grid-area:stamps;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;transition:opacity .2s,transform .3s}
+.stamps button{--c:var(--tomato2);position:relative;min-height:74px;padding:10px 8px 18px;border-radius:14px;background:var(--paper);font-size:23px;line-height:1;font-weight:850;font-stretch:78%;box-shadow:0 6px 0 #d9a900,0 14px 16px -4px #7a5a0077;transition:transform .08s,box-shadow .08s;overflow:hidden;touch-action:manipulation}
+.stamps button::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:var(--c)}
+.stamps [data-k=NOT_LISTED]{--c:#2C4A86}.stamps [data-k=NEED_MORE]{--c:#E8890C}
+.stamps .hit{transform:translateY(5px);box-shadow:none;background:var(--c);color:#fff}
+.game:not([data-phase=play]) .stamps{opacity:0;transform:translateY(30px);visibility:hidden}
+[data-phase=stamped] .stamps{transition:opacity .2s .12s,transform .25s .12s,visibility 0s .4s}
+
+/* the real photo, close up */
+.loupe{grid-column:2;grid-row:2/4;z-index:2;align-self:center;justify-self:center;display:grid;gap:10px;justify-items:center;width:100%;height:100%;align-content:center;animation:near .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes near{from{transform:scale(.72);opacity:0}}
+.loupe .glass{position:relative;width:100%;height:60%;border-radius:22px;background:#fff;box-shadow:0 0 0 9px #dfe3e7,0 0 0 11px #a9b1b9,0 26px 30px -8px #7a5a00aa;overflow:hidden;cursor:zoom-in;touch-action:none}
+.loupe .glass.in{cursor:grab}
+.loupe .glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .16s ease-out}
+.loupe .glass.in img{transition:none}
+.under{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:14px;padding:7px 8px 7px 14px;border-radius:14px;background:var(--paper);font-size:16px;font-weight:650;line-height:1.2;text-align:center}
+.under:has(button+button) span{flex:1 0 100%}
+.under button{padding:9px 14px;border-radius:11px;background:var(--ink);color:#fff;font-weight:800;touch-action:manipulation}
+
+/* after the stamp */
+.tell{grid-column:1;grid-row:2/5;align-self:center;justify-self:start;width:374px;z-index:3;max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:18px;padding:26px 28px 28px;box-shadow:0 26px 34px -10px #7a5a00bb;animation:near .24s cubic-bezier(.2,.9,.3,1);user-select:text;-webkit-user-select:text;font-size:18px}
+.tell:focus{outline:none}
+.tell h2{font-size:46px;line-height:.95;font-weight:900;font-stretch:72%;margin-bottom:16px;text-wrap:balance}
+.tell p,.tell details{margin-bottom:12px;overflow-wrap:anywhere}.tell details p{margin-top:8px}
+.tell .why{font-size:20px;line-height:1.3;font-weight:650}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.both>div{display:grid;gap:7px;align-content:start;justify-items:start}
+.both b{font-size:18px}
+.both i{font:900 34px/1 Archivo;font-stretch:70%}
+.both small{font-size:15px;font-weight:700;color:var(--tomato2)}
+.both strong{font-size:62px;line-height:.9;font-weight:900;font-stretch:68%}
+.mark{display:inline-block;padding:6px 10px 5px;border-radius:8px;color:#fff;background:var(--c);font-weight:900;font-size:22px;line-height:1;font-stretch:74%}
+.mark.RECALLED{--c:var(--tomato2)}.mark.NOT_LISTED{--c:#2C4A86}.mark.NEED_MORE,.mark.NO_ANSWER{--c:#8A5200}
+.more summary{font-weight:750;cursor:pointer;padding:4px 0}
+[data-phase=told] .notice,[data-phase=end] .notice{opacity:0;visibility:hidden}
+[data-phase=end] .tell{grid-column:1/3;justify-self:center;width:min(100%,560px)}
+.v1 button{font-weight:750;text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:2px;padding:6px 0}
+.tell .big{margin:8px 12px 6px 0}.tell .plainkey{background:none;box-shadow:inset 0 0 0 3px var(--ink);margin-top:8px}
+.ear{position:absolute;right:18px;top:16px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;z-index:4}.ear svg{width:30px}
+/* own photo: the picture stays in the glass, the answer takes the notice's place */
+[data-phase=own] .tell{grid-area:notice;align-self:start;width:auto}
+[data-phase=own] .tally{visibility:hidden}
+
+@media (max-width:1180px) and (min-width:761px) and (min-height:481px){.play{grid-template-columns:260px minmax(0,1fr) 270px;gap:14px 22px;padding:18px 22px 22px}.stamps button{font-size:19px}.notice{font-size:16.500px;padding:18px}}
+
+/* phone upright */
+@media (max-width:760px) and (orientation:portrait){
+  .cover{padding:22px 20px}.cover h1{font-size:min(23.500vw,15.500vh)}.cover p{font-size:19px;margin:12px 0 16px;max-width:16em}.cover .go{gap:14px}
+  .game .big{font-size:22px;padding:15px 24px 14px}.game .plainkey{font-size:18px;padding:13px 18px}
+  .play{grid-template:"tally tally" auto "notice notice" auto "hold slip" minmax(0,1fr) "act act" 48px "cap cap" auto "stamps stamps" auto/minmax(0,60fr) minmax(0,40fr);gap:8px 6px;padding:12px 14px 16px}
+  .tally{min-width:0;width:calc(100% - 44px);justify-self:start;gap:8px;grid-template-columns:auto 1fr auto}.pips{gap:4px;justify-self:center}.pips li{width:11px;height:11px;box-shadow:inset 0 0 0 2px var(--ink)}
+  .who{gap:6px}.who b{font-size:18px}.who .pts{font-size:29px;min-width:0}.who .run{display:none}.bar2{left:auto;right:0;width:62px}
+  .ear{right:6px;top:4px}
+  .notice{font-size:15px;line-height:1.34;padding:11px 13px 9px;transform:rotate(-.5deg);margin-top:4px}.notice h2{font-size:20px;margin-bottom:4px}.notice small{margin-top:5px;font-size:13.500px}
+  .notice:empty{display:none}
+  .query{font-size:min(13.500vw,7vh);margin-top:2px}.query small{font-size:16px;margin-top:6px}
+  .cap{font-size:14px;text-align:center}[data-phase=told] .cap,[data-phase=end] .cap{visibility:hidden}
+  .stamps{gap:9px}.stamps button{min-height:62px;font-size:17.5px;font-stretch:70%;padding:8px 2px 15px;white-space:nowrap}
+  .under{font-size:15px;padding:7px 7px 7px 12px}.under:not(:has(button+button)){flex-wrap:nowrap}.under button{white-space:nowrap}.look{font-size:18px;padding:11px 17px 10px}
+  .loupe{grid-column:1/3;grid-row:3/5;padding:16px 9px 0;z-index:2;align-content:start}
+  .tell{grid-column:1/3;grid-row:2/7;align-self:end;padding:20px 20px 18px;font-size:17px;width:100%;z-index:3}.tell h2{font-size:34px;margin-bottom:12px}.tell .why{font-size:19px}
+  [data-phase=end] .tell{grid-column:1/3;width:100%}
+  [data-phase=own] .play{grid-template-rows:auto auto minmax(150px,1fr) 0 auto minmax(0,auto)}
+  [data-phase=own] .loupe{grid-column:1/2;grid-row:3}
+  [data-phase=own] .tell{grid-column:1/3;grid-row:6;max-height:46svh}
+}
+/* phone sideways */
+@media (max-height:480px) and (orientation:landscape){
+  .cover{padding:16px 24px}.cover h1{font-size:min(10.500vw,22vh)}.cover p{font-size:16px;margin:8px 0 12px;max-width:19em}.cover .go{flex-direction:row;align-items:center}
+  .game .big{font-size:19px;padding:13px 20px 12px}.game .plainkey{font-size:16px;padding:12px 16px}
+  .play{grid-template:"tally tally tally" auto "notice hold slip" minmax(0,1fr) "notice act cap" 38px "notice stamps cap" auto/minmax(0,232px) minmax(0,1fr) minmax(0,186px);gap:5px 14px;padding:7px 16px 11px}
+  .tally{min-width:0;gap:16px}.who b{font-size:16px}.who .pts{font-size:24px}.who .run{font-size:14px}.pips li{width:11px;height:11px;box-shadow:inset 0 0 0 2px var(--ink)}.bar2{height:5px;top:100%;width:100%}
+  .ear{right:6px;top:0}
+  .notice{font-size:14px;line-height:1.3;padding:11px 12px 9px;max-height:100%;overflow:auto}.notice h2{font-size:18px;margin-bottom:5px}.notice small{font-size:13px;margin-top:6px}
+  .query{font-size:33px}.query small{font-size:14.500px;line-height:1.2;margin-top:6px}
+  .cap{font-size:13px}.stamps{gap:9px}.stamps button{min-height:52px;font-size:17px;padding:5px 4px 12px}.stamps button::after{height:7px}
+  .look{font-size:16px;padding:9px 14px 8px}
+  .loupe .glass{box-shadow:0 0 0 5px #dfe3e7,0 0 0 6px #a9b1b9}.loupe{gap:4px}.under{margin-top:4px;font-size:13.500px;gap:3px 8px;padding:4px 4px 4px 10px;border-radius:11px}.under:not(:has(button+button)){flex-wrap:nowrap}.under button{padding:6px 10px;white-space:nowrap}
+  .tell{grid-row:2/5;width:262px;padding:12px 16px 12px;font-size:15px}.both{gap:8px}.both>div{gap:3px}.tell h2{font-size:25px;margin-bottom:8px}.tell .why{font-size:15.500px;line-height:1.25}[data-phase=told] .tell{width:274px}[data-phase=end] .tell .both strong{font-size:32px}[data-phase=end] .tell p{margin-bottom:6px}[data-phase=end] .tell h2{margin-bottom:4px}.tell p,.tell details{margin-bottom:8px}.both{margin-bottom:8px}[data-phase=told] .both{grid-template-columns:1fr;gap:5px}[data-phase=told] .both>div{grid-template-columns:28px 1fr auto;align-items:center}[data-phase=told] .both small{display:none}.both b{font-size:14px}.both i{font-size:22px}.both strong{font-size:40px}.mark{font-size:16px;padding:4px 8px 3px}.both small{font-size:13px}.more summary{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.game *{animation:none!important;transition:none!important}}
+/* short upright phones: a smaller answer card, so the tag and product stay in view */
+@media (max-width:760px) and (max-height:740px) and (orientation:portrait){
+  .tell{padding:14px 16px 12px;font-size:15px}.tell h2{font-size:27px;margin-bottom:8px}.tell .why{font-size:16px;line-height:1.28}.tell p,.tell details{margin-bottom:8px}.more summary{font-size:15px}
+  [data-phase=told] .both{grid-template-columns:1fr;gap:5px;margin-bottom:8px}[data-phase=told] .both>div{display:grid;grid-template-columns:28px 1fr auto;align-items:center}[data-phase=told] .both small{display:none}.both b{font-size:14px}[data-phase=told] .both i{font-size:22px}.mark{font-size:16px;padding:4px 8px 3px}
+  .tell .big{font-size:19px;padding:12px 20px 11px}
+}
+@media (max-width:380px) and (orientation:portrait){.tally{gap:6px;min-height:36px}.who{gap:4px}.who b{font-size:16px}.who .pts{font-size:25px}.pips{gap:3px}.pips li{width:9px;height:9px}}

@@ -1,11 +1,8 @@
-const $ = (s) => document.querySelector(s);
-const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// The plain page: used when 3D cannot start.
+import { $, still, esc, num, sec, play, wake, shrink, liveCheck, remedy, lesson } from './core.js';
 const WORD = { RECALLED: 'Recalled', NOT_LISTED: 'Not listed', NEED_MORE: 'Show me more', NO_ANSWER: 'No answer' };
 const TICK = { RECALLED: '!', NOT_LISTED: '–', NEED_MORE: '?' };
-const sec = (ms) => (ms < 5 ? "" : (ms < 995 ? (ms / 1000).toFixed(2) : (ms / 1000).toFixed(1)) + " s"); // the live server cannot time work that needs no network
-const num = (n) => Number(n).toLocaleString('en-US');
-let items = [], now = null, run = 0, status = {}, score = { you: 0, agent: 0, of: 0 }, mine = null, roll = 0;
+let items = [], now = null, run = 0, score = { you: 0, agent: 0, of: 0 }, mine = null, roll = 0;
 
 // ---------- the receipt: one line for each span in the trace ----------
 function lineFor(s, i, all) {
@@ -46,20 +43,6 @@ async function replay(r, version, my) {
   }
   $('#receipt .wait')?.remove(); foot(r, r.verdict); play('done', .09); return true;
 }
-// ---------- sound: files made with Codex Sound, one for each printed line and one when the receipt is done ----------
-const SND = { ok: [1, 2, 3], empty: [1, 2, 3], done: [1, 2] }, raw = {}, buf = {}, turn = {};
-let ac, last = -1;
-for (const [k, l] of Object.entries(SND)) raw[k] = l.map((n) => fetch(`s/${k}-${n}.wav`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
-const wake = () => { try {
-  if (!ac) { ac = new AudioContext(); for (const k in raw) { buf[k] = []; raw[k].forEach(async (p, i) => { try { buf[k][i] = await ac.decodeAudioData(await p); } catch {} }); } }
-  if (ac.state === 'suspended') ac.resume().catch(() => {});
-} catch {} };
-function play(k, wait = 0) {
-  if (!ac || (k !== 'done' && ac.currentTime - last < .04)) return; // with reduced motion all lines print at once: one sound, not a pile
-  const n = turn[k] = ((turn[k] ?? -1) + 1) % SND[k].length, b = buf[k]?.[n]; if (!b) return;
-  const o = ac.createBufferSource(); o.buffer = b; o.connect(ac.destination); o.start(ac.currentTime + wait); last = ac.currentTime;
-}
-
 // ---------- the plate and the questions ----------
 function show(srcs) { $('#photos').className = 'photos' + (srcs.length > 1 ? ' two' : ''); $('#photos').innerHTML = srcs.map((s) => `<img src="${s}" alt="">`).join('');
   const f = $('#photos img'); f.onload = () => $('#photos').classList.toggle('tall', srcs.length > 1 && f.naturalWidth > f.naturalHeight * 1.2); }
@@ -73,7 +56,7 @@ function pick(it, quiet) {
   show(it.photos.map((p) => 'items/' + p)); resetFace();
   head('v7', 'Waiting for your guess'); waiting();
   $('#ask').innerHTML = `<h2>${esc(it.name)}. What’s your guess?</h2><div class="opts">
-    <button class="key" data-g="RECALLED">Recalled</button><button class="key" data-g="NOT_LISTED">Not on the recall list</button><button class="key" data-g="NEED_MORE">Can’t tell from this photo</button></div>${it.drawn ? '<p class="note">The official photo has no readable label, so I drew this one from the numbers in the notice.</p>' : ''}`;
+    <button class="key" data-g="RECALLED">Recalled</button><button class="key" data-g="NOT_LISTED">Not on the recall list</button><button class="key" data-g="NEED_MORE">Can’t tell from this photo</button></div>${it.drawn ? '<p class="note">Example label I made. The batch number is invented. The official photo has no readable one.</p>' : ''}`;
   $('#ask').querySelectorAll('[data-g]').forEach((b) => b.onclick = () => guess(it, b.dataset.g));
   if (!quiet && innerWidth <= 940) $('#plate').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
 }
@@ -88,11 +71,6 @@ async function guess(it, g) {
   result(r, it.record, `${g === it.expect ? 'You got it.' : 'Not this time.'} Score: you ${score.you}, agent ${score.agent}, out of ${score.of}.`, it);
   versions(it);
 }
-const remedy = (t) => { // the notice's own words: the first sentences up front, the rest one tap away
-  const parts = String(t || '').split(/(?<=[a-z)]\.)\s+(?=[A-Z])/); let head = parts.shift() || '';
-  while (parts.length && head.length + parts[0].length < 230) head += ' ' + parts.shift();
-  return `<p>${esc(head)}</p>` + (parts.length ? `<details><summary>Rest of the instructions</summary><p>${esc(parts.join(' '))}</p></details>` : '');
-};
 const label = { RECALLED: 'What the recall notice says to do', NEED_MORE: 'The recall it might be' };
 function result(r, rec, line, it) {
   const v = r.verdict, a = r.answer || {};
@@ -130,54 +108,21 @@ $('#file').onchange = async () => {
   try { const p = await shrink(f); mine ||= { photos: [], conversation: crypto.randomUUID() }; mine.photos.push(p); live(); }
   catch { $('#ask').innerHTML = '<h2>That file would not open.</h2><p>Try a JPEG or PNG photo.</p>'; }
 };
-async function shrink(file) { // redrawing the photo also drops its location and camera details
-  const bmp = await createImageBitmap(file), c = document.createElement('canvas');
-  for (let side = 1568, q = .86; ; side *= .82, q -= .04) {
-    const k = Math.min(1, side / Math.max(bmp.width, bmp.height)); c.width = bmp.width * k; c.height = bmp.height * k;
-    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
-    const d = c.toDataURL('image/jpeg', q).split(',')[1]; if (d.length < 1_500_000) return d;
-  }
-}
 async function live() {
   now = null; const my = ++run; press($('.mine')); move(); resetFace(); show(mine.photos.map((d) => 'data:image/jpeg;base64,' + d)); scan(true);
   head('v7', 'Live check'); waiting();
   $('#ask').innerHTML = '<h2>Checking your photo now.</h2><p>This usually takes 4 to 8 seconds. Each line on the receipt is one step in the agent’s Sentry trace.</p>';
   if (innerWidth <= 940) $('.print').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const stop = (h, p) => { if (my !== run) return; scan(false); $('#receipt .wait')?.remove(); $('#ask').innerHTML = `<h2>${h}</h2><p>${esc(p)}</p><div class="row"><button class="key go" id="again">Try a photo again</button></div>`; $('#again').onclick = () => choose(false); };
-  let done = false;
-  try {
-    const res = await fetch('api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ photos: mine.photos.map((data) => ({ type: 'image/jpeg', data })), conversation: mine.conversation }) });
-    if (!res.ok) { const e = await res.json().catch(() => ({})); return stop('No live check this time.', e.message || e.error || 'Try again in a moment.'); }
-    const rd = res.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = '';
-    for (;;) {
-      const { value, done: end } = await rd.read(); if (end) break; buf += value;
-      for (let i; (i = buf.indexOf('\n\n')) >= 0; buf = buf.slice(i + 2)) {
-        if (my !== run) { rd.cancel(); return; }
-        const [, type, data] = buf.slice(0, i).match(/^event: (\w+)\ndata: (.*)$/s) || []; if (!type) continue; const d = JSON.parse(data);
-        if (type === 'step') { if (li(lineFor(d))) play(d.hits === 0 ? 'empty' : 'ok'); waiting(); }
-        if (type === 'failed') { done = true; stop('The check stopped early.', d.message); }
-        if (type === 'done') { done = true; scan(false); $('#receipt .wait')?.remove(); foot(d, d.verdict); play('done', .09); result(d, d.record, `${d.left} live ${d.left === 1 ? 'check' : 'checks'} left for you today.`); }
-      }
-    }
-  } catch {}
-  if (!done) stop('The line went quiet.', 'The connection dropped before an answer arrived. Nothing was decided about your product.');
+  await liveCheck(mine, { stop, active: () => my === run, on(type, d) {
+    if (type === 'step') { if (li(lineFor(d))) play(d.hits === 0 ? 'empty' : 'ok'); waiting(); }
+    if (type === 'done') { scan(false); $('#receipt .wait')?.remove(); foot(d, d.verdict); play('done', .09); result(d, d.record, `${d.left} live ${d.left === 1 ? 'check' : 'checks'} left for you today.`); }
+  } });
 }
-
-// ---------- what each version changed ----------
-const V = [
-  [68, 3, 'The official recall search', 'The traces were all green. 64% of the searches had found nothing.'],
-  [65, 2, 'My own search over the same records', 'The score went down. The trace showed the text was cut off just before the model number.'],
-  [62, 0, 'An exact code on the label wins', 'The right recall now comes first, but the agent asks for more photos too often.'],
-  [68, 0, 'Show the text around the matching code', 'The part that matters is no longer cut off.'],
-  [76, 0, 'A required recall number and a date code checker', 'In version 2 the agent had left the number out of 9 of 42 answers.'],
-  [75, 0, 'The full record straight from the search', 'One trip fewer. Then 31 unseen products turned up 3 bad misses, and a false alarm from my own code checker.'],
-  [72, 0, 'It refuses codes it does not understand', 'It asks for another photo more often. I took the lower score on purpose.'],
-];
-$('#stubs').innerHTML = V.map(([ok, bad, t, d], i) => `<li><div class="v">V${i + 1}</div><div><b>${t}</b>${d}</div><div><div class="bar"><i style="width:${ok / 78 * 100}%"></i><span>${ok} of 78 right</span></div><div class="bad ${bad ? 'some' : ''}">${bad ? `${bad} times it called a recalled product “not listed”` : 'Never called a recalled product “not listed”'}</div></div></li>`).join('');
 
 items = await (await fetch('samples.json')).json();
 $('#rail').innerHTML = `<button class="item mine">${pic}Check my own thing</button>` + items.map((it) => `<button class="item" data-id="${it.id}"><img src="items/${it.photos[0]}" alt="" loading="lazy">${esc(it.name)}</button>`).join('');
 $('.mine').onclick = () => choose(false);
 $('#rail').querySelectorAll('[data-id]').forEach((b) => b.onclick = () => { wake(); pick(items.find((i) => i.id === b.dataset.id)); });
 pick(items[0], true);
-fetch('api/status').then((r) => r.json()).then((s) => { status = s; if (s.records) { $('#count').textContent = num(s.records); $('#fresh').textContent = `2000 to ${new Date(s.newest + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`; } }).catch(() => {});
+lesson();

@@ -37,7 +37,8 @@ Every answer, step and trace ID is in [`runs/`](runs). After the tests I rewrote
 | `src/live-api.mjs`, `src/search.mjs` | The official search, and mine |
 | `server/` | Cloudflare Worker and the daily spending limits |
 | `eval/` | Test photos, answer key, runner and scorer |
-| `public/` | The page |
+| `public/` | The page and the 3D game |
+| `stage-src/` | Readable source of the 3D scene, bundled into `public/stage.js` |
 
 ## Run it
 
@@ -58,6 +59,6 @@ Photos go to Anthropic to be read. They are not stored, and they never go to Sen
 
 ## Credits
 
-Recall records and product photos come from the [US Consumer Product Safety Commission](https://www.cpsc.gov/Recalls). Some test labels are drawn from the text of the notice, and `eval/cases.json` marks each one. The fonts are Archivo and Martian Mono (SIL Open Font License). The till pictures are AI-generated, the sound effects were made with AI (Codex), and I built this with AI help. This is not a government service.
+Recall records and product photos come from the [US Consumer Product Safety Commission](https://www.cpsc.gov/Recalls). 21 test labels are examples I made, with codes I chose; 4 of them use made-up brands, and `eval/cases.json` marks each one. The fonts are Archivo and Martian Mono (SIL Open Font License). The till pictures are AI-generated, the sound effects were made with AI (Codex), and I built this with AI help. This is not a government service.
 
 Code: MIT.

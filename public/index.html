@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is this thing recalled?</title>
-<meta name="description" content="Show an AI agent a product label. It checks the official US recall records and prints every step it took on a till receipt.">
+<meta name="description" content="You and an AI agent check the same product label against the official US recall records. Stamp it before the AI does.">
 <meta property="og:title" content="Is this thing recalled?">
 <meta property="og:description" content="Show an AI agent a product label. It checks the official US recall records and prints every step on a till receipt.">
 <meta property="og:image" content="https://kyisaiah47.dev/hackathons/is-this-recalled/a/cover.jpg">
@@ -13,14 +13,43 @@
 <link rel="icon" href="a/icon.svg" type="image/svg+xml">
 <link rel="preload" href="f/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
 </head>
 <body>
-<a class="skip" href="#ask">Skip to the check</a>
+<a class="skip" href="#lesson">Skip the game</a>
 <main>
-  <section class="till" aria-label="Checkout">
+  <section class="game" id="game" data-phase="cover" aria-label="You against the AI" hidden>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="cover">
+      <h1>Is this thing <em>recalled?</em></h1>
+      <p>You and an AI check the same product. Stamp it right, and stamp it first.</p>
+      <div class="go"><button class="big" id="begin" disabled>Start checking</button><button class="plainkey" data-own>Check my own thing</button></div>
+    </div>
+    <div class="play">
+      <div class="tally" id="tally">
+        <div class="who you"><b>You</b><span class="pts">0</span><span class="run"></span></div>
+        <ol class="pips" aria-label="Rounds"></ol>
+        <div class="who ai"><b>AI</b><span class="pts">0</span><span class="run"></span><i class="bar2"><i></i></i></div>
+      </div>
+      <div class="query" id="query"></div>
+      <article class="notice" id="notice" aria-live="polite"></article>
+      <div class="hold" id="hold" tabindex="0" role="application" aria-label="The product in your hands. Arrow keys turn it. Enter looks closer. 1, 2 and 3 stamp it."></div>
+      <div class="slip" id="slip"></div>
+      <p class="cap" id="cap"></p>
+      <div class="act" id="act"></div>
+      <div class="loupe" id="loupe" hidden></div>
+      <div class="stamps" id="stamps" role="group" aria-label="Your answer">
+        <button data-k="RECALLED"><span>Recalled</span></button><button data-k="NOT_LISTED"><span>Not on the list</span></button><button data-k="NEED_MORE"><span>Can’t tell</span></button>
+      </div>
+      <div class="tell" id="tell" tabindex="-1" hidden></div>
+    </div>
+    <button class="ear" id="ear" aria-pressed="false" aria-label="Sound"></button>
+    <ol class="sr" id="spoken" aria-live="polite"></ol>
+  </section>
+  <section class="till" aria-label="Checkout" hidden>
     <header>
       <h1>Is this thing recalled?</h1>
-      <p class="lead">Show the agent a label. It checks <b id="count">8,432</b> official US recalls and prints every step.</p>
+      <p class="lead">Show the agent a label. It checks <b class="count">8,432</b> official US recalls and prints every step.</p>
     </header>
 
     <div class="plate" id="plate">
@@ -39,7 +68,7 @@
     </div>
   </section>
 
-  <section class="lesson">
+  <section class="lesson" id="lesson">
     <h2>The search said “OK” 199 times. It had found nothing.</h2>
     <p class="big">The first version called the official recall search. In 78 test runs, 199 of its 310 searches came back empty, and not one was marked as an error. In three runs the agent told me a recalled product was not on the list.</p>
     <p>Sentry’s traces showed where. Seven versions later, here is what each trace changed.</p>
@@ -63,6 +92,6 @@
   </div>
 </footer>
 <input type="file" id="file" accept="image/*" hidden>
-<script type="module" src="app.js"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>
