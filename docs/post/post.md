@@ -34,7 +34,7 @@ The date code matters. Many recalls cover only some batches, so the right model 
 
 **[Try it here](https://kyisaiah47.dev/hackathons/is-this-recalled/)**. No account needed. Play eight rounds against the AI: look at the label, stamp your answer, then see its steps on the till receipt. You can also check your own photo, or print version 1's run on the same label. Each visitor gets 12 checks, and the page stops at $2 a day.
 
-{% embed https://youtu.be/470gyvSy_wo %}
+{% embed https://youtu.be/dv_BwhnoBUs %}
 
 ## Code
 

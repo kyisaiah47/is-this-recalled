@@ -4,7 +4,7 @@
 <title>Is this thing recalled?</title>
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/martian.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/cover-scene.png" as="image">
+<link rel="preload" href="assets/g-start.jpg" as="image">
 <link rel="preload" href="assets/label.jpg" as="image">
 <link rel="preload" href="assets/monitor.png" as="image">
 <link rel="preload" href="assets/printer.png" as="image">
@@ -35,9 +35,9 @@ img,video{display:block}
 #sign{left:94px;top:66px;transform-origin:42% 50%}
 #sign .head{position:relative;font-size:130px}
 #sign p{font-size:38px;margin:27px 0 0;letter-spacing:-.025em;white-space:nowrap}
+.cam{width:1280px;height:720px;transform-origin:0 0}.cam video,.cam img{width:1280px;height:720px}
 .reel{background:var(--world);height:824px}
 .reel .camera{backface-visibility:hidden}
-#agent,#fix{mask:linear-gradient(black 0 0) 0 0/100% calc(100% - 12px) no-repeat,linear-gradient(135deg,#000 50%,transparent 0) 0 100%/24px 24px repeat-x,linear-gradient(225deg,#000 50%,transparent 0) 0 100%/24px 24px repeat-x}
 .camera{transform-origin:0 0;width:960px;height:540px}
 .camera video{width:960px;height:540px}
 #wrong{background:var(--red);color:var(--paper);font-size:306px;text-align:center;line-height:458px;width:1630px;left:145px;top:192px;border-radius:26px;box-shadow:0 18px 0 #b62c1f,0 40px 50px #7a390034}
@@ -66,7 +66,7 @@ img,video{display:block}
 .mark b{position:absolute;top:119px;left:-124px;width:261px;text-align:center;font-size:84px}
 #end{left:1157px}
 #outside{left:1559px;background:var(--red);color:var(--red)}
-#outside span{position:absolute;top:-88px;left:-157px;width:328px;text-align:center;font-size:58px}
+#outside span{position:absolute;top:-116px;left:-157px;width:328px;text-align:center;font-size:52px;line-height:52px}
 #spanLabel{left:174px;width:990px;top:47px;text-align:center;color:var(--belt);font-size:58px}
 #machine{overflow:visible}#lane{left:864px;top:200px;width:960px;height:4000px;background:repeating-linear-gradient(#0000 0 110px,#26394e 111px 116px),var(--belt);border-inline:22px solid #cdd2db;box-shadow:0 0 0 6px #6e7b8e,inset 0 0 0 8px #273950;transform-origin:50% 0;transform:perspective(1590px) rotateX(51deg)}
 #printer{width:922px;left:883px;top:-88px;filter:drop-shadow(0 18px 16px #43382055)}
@@ -100,6 +100,7 @@ img,video{display:block}
 .scoreRow .num{font-size:116px;right:0;top:-12px}
 .cells{left:0;top:115px;display:flex;gap:5px}
 .cells i{width:20px;height:20px;border:3px solid #c4cbd3;border-radius:3px}
+#mine{top:92px;right:70px;font-size:32px;line-height:1.35;text-align:right;letter-spacing:-.03em}
 #missed{top:820px}
 #missed .cells{left:545px;top:19px;gap:20px}
 #missed .num{font-size:159px;top:-19px}
@@ -109,12 +110,10 @@ img,video{display:block}
 .curl:before{content:'';position:absolute;inset:245px 0;border-block:5px dashed #8e8b7b55}
 </style></head>
 <body>
-<main id="film" data-composition-id="film" data-start="0" data-duration="82.5" data-width="1920" data-height="1080" data-fps="30">
-<audio id="mix" data-start="0" data-duration="82.5" data-track-index="0" src="assets/mix.wav" preload="auto"></audio>
-<section id="intro" class="stage"><div class="cover"><img src="assets/cover-scene.png"><div class="scan"></div></div><div class="head" id="opening">Is this<br>steamer<br>recalled?</div></section>
-<section id="agent" class="stage reel">
- <div class="camera"><video id="first" class="clip" data-track-index="1" data-start="3.85" data-duration="6.15" data-media-start="7.4" data-playback-rate="1.41" muted playsinline preload="auto" src="assets/v1.mp4"></video></div>
- <div id="wrong" class="head">Wrong.</div>
+<main id="film" data-composition-id="film" data-start="0" data-duration="86.8" data-width="1920" data-height="1080" data-fps="30">
+<audio id="mix" data-start="0" data-duration="86.8" data-track-index="0" src="assets/mix.wav" preload="auto"></audio>
+<section id="intro" class="stage"><div class="cam" id="openCam"><video id="openCamV" class="clip" data-track-index="1" data-start="0" data-duration="4.2" data-media-start="0" muted playsinline preload="auto" src="assets/g-open.mp4"></video></div></section>
+<section id="agent" class="stage"><div class="cam" id="labelCam"><video id="labelCamV" class="clip" data-track-index="4" data-start="3.55" data-duration="2.1" data-media-start="0" muted playsinline preload="auto" src="assets/g-label.mp4"></video></div><div class="cam" id="v1Cam"><video id="v1CamV" class="clip" data-track-index="1" data-start="5.6" data-duration="4.65" data-media-start="0" muted playsinline preload="auto" src="assets/g-v1.mp4"></video></div><div id="wrong" class="head">Wrong.</div>
 </section>
 <section id="official" class="stage">
 <div class="view" id="noticeRig"><img id="press" src="assets/printer.png">
@@ -337,23 +336,23 @@ img,video{display:block}
 <div id="searchA" class="search"><b>PurSteam</b><span>1 recall found</span></div>
 <div id="searchB" class="search"><b>PurSteam Steamer</b><span class="red">0 recalls found</span></div>
 <div id="beep"></div></article></section>
-<section id="fix" class="stage reel"><div class="camera"><video id="fixed" class="clip" data-track-index="1" data-start="39.95" data-duration="6.5" data-media-start="0" data-playback-rate="0.82" muted playsinline preload="auto" src="assets/v7.mp4"></video></div></section>
+<section id="fix" class="stage"><div class="cam" id="v7Cam"><video id="v7CamV" class="clip" data-track-index="1" data-start="39.69" data-duration="6.96" data-media-start="0" muted playsinline preload="auto" src="assets/g-v7.mp4"></video></div></section>
 <section id="bug" class="stage"><div class="sheet"><div class="shot"><img src="assets/v6-panel.png"></div></div>
 <article class="stock" id="range"><div id="baseline"></div><div id="span"></div><div id="spanLabel">Recalled batches</div>
-<div class="mark"><b class="num">01/18</b></div><div id="end" class="mark"><b class="num">04/25</b></div><div class="mark" id="outside"><span>This one</span><b class="num">03/26</b></div></article></section>
+<div class="mark"><b class="num">01/18</b></div><div id="end" class="mark"><b class="num">04/25</b></div><div class="mark" id="outside"><span>My made-up<br>test label</span><b class="num">03/26</b></div></article></section>
 <section id="test" class="stage"><article id="scorePaper" class="stock">
-<div class="report" id="right"><div class="head">Right answers, out of 62</div><div class="perf"></div><div class="scoreRow"><span>First version</span><div class="num ">40</div><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="report" id="right"><div class="head">Right answers, out of 62</div><div class="mono" id="mine">31 new cases, twice each.<br>I made the labels for 9.</div><div class="perf"></div><div class="scoreRow"><span>First version</span><div class="num ">40</div><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="scoreRow"><span>Fixed version</span><div class="num ">48</div><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 <div class="report" id="missed"><div class="head">Recalled products it let through</div><div class="perf"></div><div class="scoreRow"><span>First version</span><div class="num red">6</div><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="scoreRow"><span>Fixed version</span><div class="num red">3</div><div class="cells"><i></i><i></i><i></i></div></div>
 </div><div class="fold"></div></article></section>
-<section id="request" class="stage reel"><div class="camera"><video id="more" class="clip" data-track-index="1" data-start="64.95" data-duration="4.4" data-media-start="6.68" data-playback-rate="0.7" muted playsinline preload="auto" src="assets/more.mp4"></video></div></section>
+<section id="request" class="stage"><div class="cam" id="cantCam"><video id="cantCamV" class="clip" data-track-index="1" data-start="69.05" data-duration="4.75" data-media-start="0" muted playsinline preload="auto" src="assets/g-cant.mp4"></video></div></section>
 <section id="monitor" class="stage"><div class="sheet"><div class="shot"><img src="assets/monitor.png"></div></div></section>
-<section id="answer" class="stage"><div class="cover"><img src="assets/cover-scene.png"></div>
+<section id="answer" class="stage"><div class="cam" id="endCam"><img src="assets/g-start.jpg"></div><div class="cam" id="sprayCam"><video id="sprayCamV" class="clip" data-track-index="1" data-start="76.98" data-duration="4.97" data-media-start="0" muted playsinline preload="auto" src="assets/g-spray.mp4"></video></div>
 <div id="sign"><div class="head">Is this thing<br>recalled?</div><p>kyisaiah47.dev/hackathons/is-this-recalled</p></div></section>
 <div id="turns" class="view"></div>
-<aside id="cap1" class="caption clip" data-start="0.8" data-duration="3.0" data-track-index="3" data-track-kind="captions"><span>I asked an AI agent.</span></aside>
+<aside id="cap1" class="caption clip" data-start="0.8" data-duration="2.55" data-track-index="3" data-track-kind="captions"><span>I asked an AI agent.</span></aside>
 <aside id="cap2" class="caption clip" data-start="4.2" data-duration="2.0" data-track-index="3" data-track-kind="captions"><span>It read the label and searched<br>the official recall list.</span></aside>
 <aside id="cap3" class="caption clip" data-start="6.3" data-duration="2.5" data-track-index="3" data-track-kind="captions"><span>It said: not listed.</span></aside>
 <aside id="cap4" class="caption clip" data-start="9.9" data-duration="2.9" data-track-index="3" data-track-kind="captions"><span>This model has 80 reports<br>of spraying hot water.</span></aside>
@@ -369,15 +368,16 @@ img,video{display:block}
 <aside id="cap14" class="caption clip" data-start="43.2" data-duration="1.8" data-track-index="3" data-track-kind="captions"><span>Same photo. One search.</span></aside>
 <aside id="cap15" class="caption clip" data-start="45.1" data-duration="1.2" data-track-index="3" data-track-kind="captions"><span>Recalled.</span></aside>
 <aside id="cap16" class="caption clip" data-start="46.7" data-duration="2.8" data-track-index="3" data-track-kind="captions"><span>The traces kept finding bugs.<br>This one was mine.</span></aside>
-<aside id="cap17" class="caption clip" data-start="49.7" data-duration="2.7" data-track-index="3" data-track-kind="captions"><span>My date checker said this<br>code was inside the range.</span></aside>
-<aside id="cap18" class="caption clip" data-start="52.5" data-duration="1.3" data-track-index="3" data-track-kind="captions"><span>It was not.</span></aside>
-<aside id="cap19" class="caption clip" data-start="54.2" data-duration="3.4" data-track-index="3" data-track-kind="captions"><span>Then a fair test: 31 products<br>it had never seen, twice each.</span></aside>
-<aside id="cap20" class="caption clip" data-start="57.8" data-duration="3.6" data-track-index="3" data-track-kind="captions"><span>Right answers went from 40 to 48, out of 62.</span></aside>
-<aside id="cap21" class="caption clip" data-start="61.5" data-duration="3.4" data-track-index="3" data-track-kind="captions"><span>Recalled products it let<br>through went from 6 to 3.</span></aside>
-<aside id="cap22" class="caption clip" data-start="65.2" data-duration="3.8" data-track-index="3" data-track-kind="captions"><span>Better, not perfect. When it can't<br>tell, it asks for another photo.</span></aside>
-<aside id="cap23" class="caption clip" data-start="69.6" data-duration="3.0" data-track-index="3" data-track-kind="captions"><span>And Sentry now counts every empty search.</span></aside>
-<aside id="cap24" class="caption clip" data-start="73.2" data-duration="2.4" data-track-index="3" data-track-kind="captions"><span>So, is this thing recalled? Show it the label.</span></aside>
-<aside id="cap25" class="caption clip" data-start="75.7" data-duration="2.9" data-track-index="3" data-track-kind="captions"><span>If your agent is all green, check what it found.</span></aside>
+<aside id="cap17" class="caption clip" data-start="49.95" data-duration="3.6" data-track-index="3" data-track-kind="captions"><span>My date checker said this made-up<br>test code was inside the range.</span></aside>
+<aside id="cap18" class="caption clip" data-start="53.65" data-duration="1.4" data-track-index="3" data-track-kind="captions"><span>It was not.</span></aside>
+<aside id="cap19" class="caption clip" data-start="55.6" data-duration="4.15" data-track-index="3" data-track-kind="captions"><span>Then a fair test: 31 cases<br>it had never seen, twice each.</span></aside>
+<aside id="cap19b" class="caption clip" data-start="59.8" data-duration="1.9" data-track-index="3" data-track-kind="captions"><span>I made the labels for 9 of them.</span></aside>
+<aside id="cap20" class="caption clip" data-start="61.75" data-duration="3.65" data-track-index="3" data-track-kind="captions"><span>Right answers went from 40 to 48, out of 62.</span></aside>
+<aside id="cap21" class="caption clip" data-start="65.45" data-duration="3.4" data-track-index="3" data-track-kind="captions"><span>Recalled products it let<br>through went from 6 to 3.</span></aside>
+<aside id="cap22" class="caption clip" data-start="69.485" data-duration="3.8" data-track-index="3" data-track-kind="captions"><span>Better, not perfect. When it can't<br>tell, it asks for another photo.</span></aside>
+<aside id="cap23" class="caption clip" data-start="73.885" data-duration="3.0" data-track-index="3" data-track-kind="captions"><span>And Sentry now counts every empty search.</span></aside>
+<aside id="cap24" class="caption clip" data-start="77.485" data-duration="2.4" data-track-index="3" data-track-kind="captions"><span>So, is this thing recalled? Show it the label.</span></aside>
+<aside id="cap25" class="caption clip" data-start="79.985" data-duration="2.9" data-track-index="3" data-track-kind="captions"><span>If your agent is all green, check what it found.</span></aside>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -388,7 +388,7 @@ const go=(el,t,duration,vars,ease='power2.inOut')=>tl.to(el,{...vars,duration,ea
 const show=(el,t)=>set(el,t,{opacity:1});
 const hide=(el,t)=>set(el,t,{opacity:0});
 const init=(el,v)=>gsap.set(el,v);
-const stageTimes=[0,3.9,9.99,15.04,20,25.2,32.925,40,46.4,53.925,65,69.3,73,82.5];
+const stageTimes=[0,3.9,9.99,15.04,20,25.2,32.925,40,46.4,55.325,69.285,73.585,77.285,86.8];
 all('.stage').forEach((el,i)=>{
   if(i) {init(el,{visibility:'hidden'});set(el,stageTimes[i],{visibility:'visible'})}
   if(i<12)set(el,stageTimes[i+1],{visibility:'hidden'});
@@ -417,45 +417,25 @@ turn(25.2,1,3,.26,.22);
 turn(32.925,-1,-3,.27,.18);
 turn(40,-1,3,.28,.23);
 turn(46.4,1,-2,.19,.23);
-turn(53.925,-1,2,.17,.16);
-turn(65,-1,-3,.21,.24);
-turn(69.3,1,-2,.23,.22);
-turn(73,-1,-4,.29,.32);
+turn(55.325,-1,2,.17,.16);
+turn(69.285,-1,-3,.21,.24);
+turn(73.585,1,-2,.23,.22);
+turn(77.285,-1,-4,.29,.32);
 function pose(x,y,scale,cx=960,cy=540){
   return {x:cx-x*scale,y:cy-y*scale,scale};
 }
 function push(el,t,dur,x,y,k,ease='power2.inOut',cx=960,cy=540){
   go(el,t,dur,pose(x,y,k,cx,cy),ease);
 }
-// The cover is staged in 1000 x 417 coordinates.
-init('#intro .cover',{x:-362,y:-160,scale:3.24});
-go('#intro .cover',0,.78,{x:-606,y:34,scale:2.72},'power3.out');
-init('.scan',{opacity:0,y:38});
-show('.scan',.27);go('.scan',.27,.19,{y:241},'none');hide('.scan',.46);
-init('#opening',{clipPath:'inset(0 0 100% 0)'});
-go('#opening',.24,.26,{clipPath:'inset(0 0 0% 0)'},'power2.out');
-go('#opening',3.48,.23,{y:-534},'power3.in');
-go('#intro .cover',3.5,.4,{x:-1560,y:-578,scale:3.69},'power3.in');
-
-// Each recording has a 960 x 540 camera space. The narrow crops stay
-// within the live receipt or scanner until the source verdict changes.
-const first='#agent .camera',fix='#fix .camera',more='#request .camera';
-init(first,pose(774,157,7.16));
-push(first,4.17,.92,774,223,7.7,'power2.inOut');
-push(first,5.3,1.64,774,340,8.0,'sine.inOut');
-function verdict(camera,t,d,x,y,k,box){
-  // Cut two windows in the same recording. Only paper and the live
-  // verdict can enter the lens, even in the middle of a fast pan.
-  const edge=camera===first?531:515;
-  const mask='polygon(331px 111px,'+edge+'px 111px,'+edge+'px 172px,331px 172px,331px 111px,646px 111px,646px 102px,912px 102px,912px 540px,646px 540px,646px 111px)';
-  set(camera,t,{clipPath:mask});
-  go(camera,t,d,{x:960-x*k,scale:k},'power2.inOut');
-  go(camera,t,d,{y:432-y*k},'power1.out');
-  set(camera,t+d,{clipPath:box});
-  go(camera,t+d,.16,{scale:k*.981,x:960-x*k*.981,y:432-y*k*.981},'power2.out');
-}
-init('.camera',{clipPath:'inset(0px 0px 0px 0px)'});
-verdict(first,7.32,.28,429.6,143,8.2,'inset(111px 429px 368px 331px)');
+init('#openCam',pose(646,362,1.54));go('#openCam',.1,3.8,pose(640,360,1.5),'sine.out');
+// Game pictures live in a 1280 x 720 space. The score card at the left stays out of the lens until a verdict is told.
+const A=[850,342,2.24],B=[985,416,3.7];
+const cam=(el,t,d,p,ease='power2.inOut')=>go(el,t,d,pose(...p),ease);
+init('#labelCam',pose(596,384,2.14));cam('#labelCam',3.7,1.7,[592,382,2.21],'sine.out');
+cam('#labelCam',5.6-.17,.17,[800,350,2.9],'power2.in');set('#labelCam',5.6,{opacity:0});
+init('#v1Cam',{...pose(870,350,3.0),opacity:0});set('#v1Cam',5.6,{opacity:1});
+cam('#v1Cam',5.6,.5,B,'power2.out');
+cam('#v1Cam',7.6,.16,[1000,392,4.7],'power3.out');cam('#v1Cam',7.8,1.4,[1002,388,4.9],'sine.out');
 init('#wrong',{opacity:0,rotation:-6,scale:1.4});
 show('#wrong',9.27);
 go('#wrong',9.27,.08,{rotation:-3,scale:1.04},'power2.in');
@@ -541,59 +521,58 @@ show('#searchB span',37.46);
 show('#beep',38.9);go('#beep',38.9,.46,{y:782},'power1.inOut');hide('#beep',39.36);
 go('#slip',39.37,.63,{y:-518,rotation:-3},'power2.in');
 
-init(fix,pose(190,241,6.62));
-push(fix,40.31,1.39,190,238,7.43);
-turn(42.22,-1,2,.22,.24);
-set(fix,42.22,pose(774,209,7.45));
-push(fix,42.34,1,774,220,8.73);
-verdict(fix,44.77,.32,423.5,143,9.52,'inset(111px 445px 368px 331px)');
+init('#v7Cam',pose(...A));
+cam('#v7Cam',40.2,1.5,[860,345,2.4],'sine.inOut');
+cam('#v7Cam',42.1,1.1,B);
+cam('#v7Cam',45.09,.16,[1000,392,4.9],'power3.out');cam('#v7Cam',45.3,1.0,[1002,388,5.1],'sine.out');
 
 frame('bug',1280,632,.687);
 travel('bug',46.84,1.28,1245,748,1.46);
 travel('bug',48.97,1.06,1300,972,2.48);
-pencil('bug',51.4,1101,990,72,2.48);
+pencil('bug',52.5,1101,990,72,2.48);
 init('#range',{clipPath:'inset(0 0 100% 0)'});
-go('#bug .sheet',51.48,.32,{y:0,clipPath:'inset(0 0 59% 0 round 16px)'});
-go('#bug .shot',51.48,.32,{y:199-972*2.48});
-go('#range',51.54,.31,{clipPath:'inset(0 0 -15% 0)'},'power2.out');
-init('#span',{scaleX:0});go('#span',51.59,.23,{scaleX:1},'power1.out');
-init('#outside',{opacity:0,scale:1.35});show('#outside',51.86);
-go('#outside',51.86,.04,{scale:1.035},'power1.in');go('#outside',51.9,.13,{scale:1},'power2.out');
+go('#bug .sheet',52.58,.32,{y:0,clipPath:'inset(0 0 59% 0 round 16px)'});
+go('#bug .shot',52.58,.32,{y:199-972*2.48});
+go('#range',52.64,.31,{clipPath:'inset(0 0 -15% 0)'},'power2.out');
+init('#span',{scaleX:0});go('#span',52.69,.23,{scaleX:1},'power1.out');
+init('#outside',{opacity:0,scale:1.35});show('#outside',52.96);
+go('#outside',52.96,.04,{scale:1.035},'power1.in');go('#outside',53,.13,{scale:1},'power2.out');
 
-init('#scorePaper',{y:240});go('#scorePaper',54,.52,{y:0},'power3.out');
+init('#scorePaper',{y:240});go('#scorePaper',55.4,.52,{y:0},'power3.out');
 all('#right .scoreRow').forEach((row,i)=>{
-  const t=58.9+i*.7,n=[40,48][i];
+  const t=62.76+i*.7,n=[40,48][i];
   init(row,{clipPath:'inset(0 100% 0 0)'});
-  go(row,54.81+i*1.26,.85,{clipPath:'inset(0 0% 0 0)'},'power2.out');
+  go(row,56.21+i*1.26,.85,{clipPath:'inset(0 0% 0 0)'},'power2.out');
   const number=row.querySelector('.num');
   init(number,{opacity:0,innerText:0});show(number,t);
   go(number,t,.5,{innerText:n,snap:{innerText:1}},'none');
   Array.from(row.querySelectorAll('i')).slice(0,n).forEach((tag,j)=>set(tag,t+.5*(j+1)/n,{backgroundColor:'#3D5273',borderColor:'#3D5273'}));
 });
-go('.report',61.6,.56,{y:-820},'power3.inOut');
+init('#mine',{clipPath:'inset(0 0 100% 0)'});go('#mine',59.85,.35,{clipPath:'inset(0 0 0% 0)'},'power2.out');
+go('.report',65.4,.56,{y:-820},'power3.inOut');
 all('#missed .scoreRow').forEach((row,i)=>{
-  const tag=row.querySelectorAll('i,.num'),t=63.6+i*.4;
+  const tag=row.querySelectorAll('i,.num'),t=67.4+i*.4;
   init(tag,{opacity:0});show(tag,t);
   const tags=row.querySelectorAll("i");init(tags,{scale:1.16,force3D:false});
   go(tags,t,.14,{scale:1},'power3.out');
 });
-init(more,pose(188,208,6.55));
-push(more,65.64,.64,340,247,3.16);
-push(more,66.59,.9,469.5,137,6.28,'power2.inOut',960,421);
-go(more,66.59,.79,{clipPath:'inset(103px 350px 374px 326px)'});
+init('#cantCam',pose(700,330,2.3));
+cam('#cantCam',69.6,1.0,A);cam('#cantCam',70.183,.2,[810,390,2.6],'power3.out');cam('#cantCam',70.883,1.3,[984,380,3.4]);
 frame('monitor',678,197,2.12);
-travel('monitor',69.47,.5,682,119,3.15,413);
-pencil('monitor',70.01,442,60,492,3.15);
-travel('monitor',70.56,.54,1168,329,1.1);
-travel('monitor',71.38,.65,1558,363,2.18);
+travel('monitor',73.755,.5,682,119,3.15,413);
+pencil('monitor',74.295,442,60,492,3.15);
+travel('monitor',74.845,.54,1168,329,1.1);
+travel('monitor',75.665,.65,1558,363,2.18);
 
-init('#answer .cover',{scale:5.25,x:-2370,y:-1060});
-go('#answer .cover',73,3.45,{scale:2.46,x:-491,y:81},'power2.out');
-go('#answer .cover',76.45,2.79,{scale:1.92,x:0,y:279.36},'power2.inOut');
-init('#sign',{opacity:0,scale:1.33,rotation:-4});show('#sign',79.28);
-go('#sign',79.28,.12,{scale:1.018,rotation:.35},'power2.in');
-go('#sign',79.4,.27,{scale:1,rotation:0},'power3.out');
-set('#answer',82.5,{opacity:1});
+init('#sprayCam',pose(700,330,2.24));
+cam('#sprayCam',77.3,1.9,[720,330,2.5],'sine.inOut');cam('#sprayCam',80.613,.2,[770,385,2.7],'power3.out');cam('#sprayCam',80.913,1.2,[790,385,2.8],'sine.out');
+set('#sprayCam',81.92,{opacity:0});
+init('#endCam',pose(690,400,1.72));cam('#endCam',81.7,3.4,[640,360,1.5],'power2.out');
+turn(81.92,-1,3,.26,.24);
+init('#sign',{opacity:0,scale:1.33,rotation:-4});show('#sign',83.565);
+go('#sign',83.565,.12,{scale:1.018,rotation:.35},'power2.in');
+go('#sign',83.685,.27,{scale:1,rotation:0},'power3.out');
+set('#answer',86.8,{opacity:1});
 
 window.__timelines=window.__timelines||{};
 window.__timelines.film=tl;

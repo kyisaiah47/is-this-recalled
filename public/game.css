@@ -102,6 +102,9 @@ html.round{overflow:hidden;overscroll-behavior:none}
 [data-phase=own] .tally{visibility:hidden}
 
 @media (max-width:1180px) and (min-width:761px) and (min-height:481px){.play{grid-template-columns:260px minmax(0,1fr) 270px;gap:14px 22px;padding:18px 22px 22px}.stamps button{font-size:19px}.notice{font-size:16.500px;padding:18px}}
+/* low windows: a smaller question, so its small print ends above the products on the belt */
+@media (min-width:761px) and (min-height:481px) and (max-height:860px){.query{font-size:min(62px,6.4vh)}.query small{font-size:clamp(16px,2.5vh,20px);margin-top:min(14px,1.6vh)}}
+@media (min-width:761px) and (max-width:1000px) and (min-height:481px) and (max-height:860px){.query small{max-width:182px}}
 
 /* phone upright */
 @media (max-width:760px) and (orientation:portrait){
